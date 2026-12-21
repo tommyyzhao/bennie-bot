@@ -1,0 +1,6 @@
+.baml/
+baml-old_skills/
+/bennie
+# Written by `baml agent install`; it matches the pinned toolchain.
+.agents/
+.claude/skills/

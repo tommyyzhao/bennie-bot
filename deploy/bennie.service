@@ -1,0 +1,28 @@
+# Sample unit. Build the binary with `baml pack main -o bennie` (add
+# `--target <triple>` when building for another machine), then adjust the
+# paths and the user below.
+[Unit]
+Description=bennie
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=bennie
+# The deployment directory: config.toml, prompts/, and everything the bot writes.
+Environment=BENNIE_HOME=/var/lib/bennie
+Environment=BAML_TELEMETRY=off
+# The secrets named by the *_env keys in config.toml, one NAME=value per line.
+# Make it root:root 0600: systemd reads it as root, and the shell and file
+# tools run as the service user.
+EnvironmentFile=/etc/bennie/env
+ExecStart=/usr/local/bin/bennie
+# A clean exit means Discord refused the bot (bad token or intents); a
+# restart would only repeat it.
+Restart=on-failure
+RestartSec=5
+# On stop the bot waits up to 30 s for running turns, then for media jobs.
+# A job still going at this timeout is lost.
+TimeoutStopSec=60
+
+[Install]
+WantedBy=multi-user.target

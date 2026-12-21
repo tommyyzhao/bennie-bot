@@ -1,0 +1,18 @@
+[
+  {
+    "pattern": "^\\[(Config|Discord|Model|Tool|Media|Memory|Heartbeat)\\] ",
+    "everyone": false
+  },
+  {
+    "pattern": "\\b(DecodeError|ProviderError)\\s*\\{",
+    "everyone": false
+  },
+  {
+    "pattern": "ask the operator to check the gateway logs",
+    "everyone": false
+  },
+  {
+    "pattern": "Reference: [0-9a-fA-F]{8}-[0-9a-fA-F-]{27,}",
+    "everyone": false
+  }
+]

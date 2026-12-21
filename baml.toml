@@ -1,0 +1,5 @@
+[package]
+name = "bennie"
+
+[toolchain]
+version = "0.26.0"

@@ -1,0 +1,78 @@
+# Example deployment. Copy this directory, point BENNIE_HOME at the copy, and
+# put the secrets named by the *_env keys in the process environment.
+
+# The IANA time zone, such as "Region/City", in which the model reads every
+# time. The log keeps UTC. Omitted, it is UTC.
+time_zone = "UTC"
+
+[discord]
+api_base = "https://discord.com/api/v10"
+token_env = "DISCORD_BOT_TOKEN"
+# Channels where the bot takes a turn on every message. Direct messages are ignored.
+channels = ["100000000000000001"]
+# The only place diagnostics are posted.
+debug_channel = "100000000000000002"
+allow_bots = true
+
+# Tried in order. A failing first entry is skipped for limits.primary_skip_seconds.
+[[models]]
+api = "openai-chat"
+base_url = "https://api.openai.com/v1"
+model = "your-model"
+key_env = "OPENAI_API_KEY"
+
+[[models]]
+api = "anthropic"
+base_url = "https://api.anthropic.com"
+model = "your-fallback-model"
+key_env = "ANTHROPIC_API_KEY"
+
+[limits]
+model_timeout_seconds = 90
+primary_skip_seconds = 300
+max_steps = 12
+window_tokens = 24000
+recall_hits = 4
+
+[embeddings]
+# Any OpenAI-compatible embeddings endpoint, e.g. llama-server --embedding.
+url = "http://127.0.0.1:8099/v1/embeddings"
+model = "your-embedding-model"
+# Text put before each query and each stored text, for models that want one.
+query_prefix = ""
+document_prefix = ""
+
+[media]
+# Image and voice.
+minimax_base_url = "https://api.minimax.io/v1"
+minimax_key_env = "MINIMAX_API_KEY"
+image_model = "your-image-model"
+voice_model = "your-voice-model"
+voice_id = "your-voice-id"
+# Music. Models are tried in order; an empty list turns the tool off.
+google_base_url = "https://generativelanguage.googleapis.com/v1beta"
+google_key_env = "GEMINI_API_KEY"
+music_models = ["your-music-model"]
+
+# Optional. An OpenAI-compatible images endpoint tried model by model before
+# MiniMax's `image_model`, which stays the last resort.
+# [media.images]
+# base_url = "http://127.0.0.1:8099/v1"
+# key_env = "IMAGES_API_KEY"
+# models = ["your-image-model-a", "your-image-model-b"]
+
+[web]
+# A search endpoint that takes {model, query, max_results} and a bearer key.
+search_url = "http://127.0.0.1:8098/v1/search"
+search_model = "your-search-model"
+key_env = "SEARCH_API_KEY"
+
+# Optional. The page for rewording what the bot reads of its past. It has no
+# login and listens on loopback only; publish it with something that does
+# the gatekeeping, such as `tailscale serve`.
+[dashboard]
+addr = "127.0.0.1:8090"
+
+[heartbeat]
+# Counted from the last beat, which survives a restart.
+every_hours = 24
